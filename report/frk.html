@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#F2F2F7">
 <meta http-equiv="Cache-Control" content="no-store">
-<title>FC Productivity Report | Prepared by : Nazrul - Uluberia Site</title>
+<title>Farukhnagar Productivity</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -143,6 +143,9 @@ tbody tr:last-child td{border-bottom:0}@media(hover:hover){tbody tr:hover td{bac
 .dp{display:inline-block;padding:2px 9px;border-radius:999px;font:500 12.5px var(--gs);color:var(--ct);background:var(--cb)}.mut{color:var(--ink3)}
 footer{margin-top:10px;padding-top:18px;border-top:1px solid var(--hair);display:flex;flex-wrap:wrap;gap:6px 28px;font-size:12.5px;color:var(--ink2)}footer b{color:var(--ink);font-weight:600}
 
+.cal{display:flex;gap:4px;overflow-x:auto;padding:14px 2px 4px}.cw{display:grid;grid-template-rows:repeat(7,18px);gap:4px}.cd{width:18px;height:18px;border-radius:5px;background:var(--c,var(--fill))}.cd.none{background:var(--fill)}
+.keys{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:12px;color:var(--ink2)}.keys span{display:inline-flex;align-items:center;gap:6px}.keys .cd{width:11px;height:11px;border-radius:3px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--hair);font-size:13.5px}.kv:last-child{border-bottom:0}.kv b{font:500 15px var(--gs);color:var(--ct,var(--ink));text-align:right}
 @media(max-width:980px){.two{grid-template-columns:1fr}}
 @media(max-width:720px){.wrap,.navbar-inner{padding-left:14px;padding-right:14px}.bento{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ring-card{grid-row:auto}
 .tile{min-height:164px;padding:16px 14px 14px}.tile-val{font-size:30px}.skeleton{grid-template-columns:repeat(2,1fr)}.sk.a{grid-column:span 2}
@@ -155,13 +158,36 @@ footer{margin-top:10px;padding-top:18px;border-top:1px solid var(--hair);display
 h1{font-size:30px}.bento{gap:8px;margin-bottom:18px}.tile{min-height:0;padding:10px 12px}.tile-val{font-size:22px;margin-top:6px}.ring{width:140px}.ring-value{font-size:36px}.ring-card{padding:10px}
 .section{margin-bottom:20px}.section-head h2{font-size:18px}.two,.ins{grid-template-columns:1fr 1fr;gap:8px}.find{padding:12px 14px}.find h3{font-size:14px}.find p{font-size:11px}
 .tw{max-height:none;overflow:visible}table{min-width:0;font-size:9.5px}th,td{padding:5px 6px}th{position:static}.tt{display:none}.brk{break-before:page}}
+/* compact headline boxes */
+.bento{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.summary{margin-bottom:14px}
+.ring-card{padding:14px;border-radius:22px}.ring{width:min(100%,156px)}.ring-value{font-size:36px}.ring-label{display:none}.ring-cap{margin-top:8px;font-size:11.5px}
+.tile{min-height:0;padding:12px 13px;border-radius:22px}.tile .ico{width:28px;height:28px;border-radius:9px}.tile .ico svg{width:15px;height:15px}.chip{font-size:11.5px;padding:2px 8px}
+.tile-val{font-size:clamp(22px,2.6vw,27px);margin-top:10px}.tile-label{font-size:12px;margin:4px 0 7px}.tile-sub{font-size:11px;margin-top:6px}
+@media(max-width:980px){.bento{grid-template-columns:repeat(4,minmax(0,1fr))}.ring-card{grid-column:1/-1;grid-row:auto;flex-direction:row;gap:22px}.ring{width:128px}.ring-value{font-size:30px}.ring-label{display:none}.ring-cap{margin:0;max-width:150px;font-size:13px}}
+@media(max-width:720px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tile{min-height:0;padding:11px 12px}.tile-val{font-size:23px}.ring{width:112px}}
+/* animated visuals */
+.pulse{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.dial{text-align:center;font-size:12px;font-weight:600;color:var(--ink2)}.dial svg{display:block;width:100%;max-width:150px;margin:0 auto 4px;overflow:visible}
+.dial path{fill:none;stroke-width:11;stroke-linecap:round}.dial .bg{stroke:var(--fill)}.dial .fg{stroke:var(--c);stroke-dasharray:var(--p) 100}.in .dial .fg{animation:sweep 1.5s var(--out) .15s backwards}@keyframes sweep{from{stroke-dasharray:0 100}}
+.dial text{font:500 22px var(--gs);fill:var(--ct);text-anchor:middle}
+.flow{margin:12px 0}.flow div{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-bottom:5px}.flow b{color:var(--ink)}
+.track{height:12px;border-radius:99px;background:var(--fill);overflow:hidden}.track i{display:block;height:100%;width:var(--w);border-radius:inherit;background:linear-gradient(90deg,var(--c),var(--c),rgba(255,255,255,.55),var(--c));background-size:220% 100%}
+.in .track i{animation:grow 1.3s var(--out) backwards,sheen 3.2s linear 1.3s infinite}@keyframes grow{from{width:0}}@keyframes sheen{from{background-position:100% 0}to{background-position:-120% 0}}
+.in .cd{animation:pop .5s var(--bounce) backwards;animation-delay:var(--i,0ms)}@keyframes pop{from{opacity:0;transform:scale(.2)}}
+.in .pl rect[rx="3"]{transform-box:fill-box;transform-origin:bottom;animation:up 1s var(--out) backwards}@keyframes up{from{transform:scaleY(0)}}
+.in .ring-center{animation:pop .9s var(--bounce) backwards}
+@media(max-width:720px){.pulse{grid-template-columns:repeat(2,minmax(0,1fr))}.cd{animation-delay:0ms!important}}
+@media(max-width:720px){.nav-title{display:none}}
+@media(max-width:360px){.controls .seg button{padding:8px 11px}.wrap{overflow-x:clip}.two,.ins,.pulse{grid-template-columns:minmax(0,1fr) }.pulse{grid-template-columns:repeat(2,minmax(0,1fr))}.two>*{min-width:0}}
+@media print{.track i,.dial .fg,.cd,.pl rect,.ring-center{animation:none!important}}
 </style>
 </head>
 <body>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <header class="navbar"><div class="navbar-inner">
   <a class="glass-btn back" id="backBtn" href="/vhome.html" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></a>
-  <div class="nav-title" aria-hidden="true">FC Productivity</div>
+  <div class="nav-title" aria-hidden="true">Farukhnagar Productivity</div>
   <div class="nav-r">
     <button class="glass-btn" id="rfBtn" type="button" aria-label="Refresh data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
     <button class="glass-btn" id="csvBtn" type="button" aria-label="Export CSV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 14h6M9 17.5h4"/></svg></button>
@@ -172,7 +198,7 @@ h1{font-size:30px}.bento{gap:8px;margin-bottom:18px}.tile{min-height:0;padding:1
 <main class="wrap">
   <section class="large-title" id="largeTitle">
     <div class="eyebrow"><span class="fc">FC</span>Fulfillment Center Operations</div>
-    <h1>Farukhnagar Report</h1>
+    <h1>Farukhnagar Productivity</h1>
     <div class="meta"><span class="live-dot" id="dot"></span><span id="mLive">Connecting…</span><span class="sep"></span><span>Period <b id="mPeriod">—</b></span><span class="sep"></span><span>Target <b id="mTarget">—</b> IPP</span></div>
   </section>
 
@@ -187,8 +213,9 @@ h1{font-size:30px}.bento{gap:8px;margin-bottom:18px}.tile{min-height:0;padding:1
       <div class="sp"></div><span class="count" id="count"></span>
     </div>
 
-    <article class="card summary reveal" id="summary"></article>
     <div class="bento" id="bento"></div>
+    <article class="card summary reveal" id="summary"></article>
+    <section class="section"><div class="card chart-card reveal"><span class="chart-title">Live pulse</span><div class="pulse" id="pulse"></div></div></section>
 
     <section class="section">
       <div class="section-head reveal"><h2>Productivity trend</h2><p>Daily items per picker-hour. The shaded band is the normal range (±2σ); days outside it are special-cause days worth investigating.</p></div>
@@ -216,6 +243,26 @@ h1{font-size:30px}.bento{gap:8px;margin-bottom:18px}.tile{min-height:0;padding:1
       </div>
     </section>
 
+    <section class="section">
+      <div class="section-head reveal"><h2>Attendance and deployment</h2><p>Planned, present and picking headcount by shift, averaged over days with a plan entered</p></div>
+      <div class="two"><div class="card chart-card reveal"><span class="chart-title">Day shift</span><div id="attD"></div></div><div class="card chart-card reveal"><span class="chart-title">Night shift</span><div id="attN"></div></div></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head reveal"><h2>What moved output</h2><p>Change in average daily units against the previous period, split into headcount and output per head</p></div>
+      <div class="card chart-card reveal" id="bridge"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head reveal"><h2>Attainment calendar</h2><p>One square per date, one column per week (Sunday at the top)</p></div>
+      <div class="card chart-card reveal"><div class="cal" id="cal"></div><div class="keys"><span><i class="cd t-bad"></i>Below 75%</span><span><i class="cd t-warn"></i>75–89%</span><span><i class="cd t-info"></i>90–99%</span><span><i class="cd t-ok"></i>On target</span><span><i class="cd none"></i>No volume</span></div></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head reveal"><h2>Weakest days and what coincided</h2><p>The five lowest-IPP days in range. These are coincidences to check, not proven causes.</p></div>
+      <div class="card solid tcard reveal"><div class="tw"><table><thead><tr><th>Date</th><th>IPP</th><th>Manpower</th><th>Required</th><th>Units</th><th>Projected</th><th style="text-align:left">Check first</th></tr></thead><tbody id="wrows"></tbody></table></div></div>
+    </section>
+
     <section class="section brk">
       <div class="section-head reveal"><h2>Month on month</h2><p>Full calendar months only, built from operating days (zero-volume days are ignored)</p></div>
       <div class="card solid tcard reveal"><div class="tw"><table><thead><tr><th>Month</th><th>Days</th><th>Avg IPP</th><th>Δ IPP</th><th>Δ %</th><th>On target</th><th>Best</th><th>Worst</th><th>Avg manpower</th><th>Units/day</th><th>Fulfilment</th><th>Day IPP</th><th>Night IPP</th></tr></thead><tbody id="mrows"></tbody></table></div></div>
@@ -227,12 +274,12 @@ h1{font-size:30px}.bento{gap:8px;margin-bottom:18px}.tile{min-height:0;padding:1
     </section>
   </div>
 
-  <footer><span>Prepared by <b>Nazrul</b> · Uluberia Site</span><span>Source <b>ARCOS Pickers Details sheet</b> (live)</span><span>Date issued <b id="issueDate"></b></span></footer>
+  <footer><span>Prepared by <b>Nazrul</b> · Farukhnagar Site</span><span>Source <b>ARCOS Pickers Details sheet</b> (live)</span><span>Date issued <b id="issueDate"></b></span></footer>
 </main>
 
 <script>
 (function(){"use strict";
-var SID="1fIV4lYk-1cijkGsFl8xgKJF4oXWp3HETSzHJMRwR5Zo",GID="484",TMO=15000,REFRESH=300000;
+var SID="1fIV4lYk-1cijkGsFl8xgKJF4oXWp3HETSzHJMRwR5Zo",GID="111038775",TMO=15000,REFRESH=300000;
 var K="date planD planN presD presN pickD pickN tlD tlN mp proj req actD actN load delta fpct calc ippD ippN ipp tH ippSD ippSN tS".split(" ");
 var MN="jan feb mar apr may jun jul aug sep oct nov dec".split(" "),ML="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" "),WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 var ALL=[],MR={},F={y:0,m:-1},RANGE=30,TARGET=180,REQ=52,RAWN=0,CUR=null,SIG="",CH={};
@@ -375,7 +422,7 @@ $("ins").innerHTML=A.I.map(function(i){return'<article class="card find t-'+i.t+
 hist($("bands"),A.bk.map(function(k){return{l:k.l,v:k.c,lab:k.c,t:k.t}}),4);
 hist($("wk"),A.W.map(function(w){return{l:w.l,v:w.v,lab:f(w.v),t:toneOf(w.v/TARGET*100)}}),Math.max(1,A.W.length));
 $("wkNote").textContent="Bars are coloured against target; weekdays with one observation are indicative only.";
-tables(v,A);watch($("app"))}
+tables(v,A);extras(v,pv);watch($("app"))}
 function dc(x,d,sfx){return x==null?'<td class="mut">–</td>':'<td><span class="dp t-'+(x>=0?"ok":"bad")+'">'+sg(x,d)+(sfx||"")+"</span></td>"}
 function monthly(){var g={},ks=[],now=new Date();ALL.forEach(function(r){(g[r.mk]=g[r.mk]||(ks.push(r.mk),[])).push(r)});
 return ks.filter(function(k){var m=MR[k],e=new Date(m.year,m.mi+1,0);return m.mn===1&&m.mx===e.getDate()&&e<now}).map(function(k){var rs=g[k],s=st(rs),ip=rs.map(function(r){return r.ipp});return{label:ML[rs[0].mi]+" "+rs[0].year,n:rs.length,avg:s.ipp,hit:rs.filter(function(r){return r.ipp>=TARGET}).length/rs.length*100,best:Math.max.apply(null,ip),worst:Math.min.apply(null,ip),mp:s.mp,lpd:s.load/rs.length,ful:s.proj?s.load/s.proj*100:0,d:s.day,nt:s.night}})}
@@ -383,6 +430,34 @@ function tables(v,A){var M=monthly(),pv=null;
 $("mrows").innerHTML=M.length?M.map(function(m){var d=pv?m.avg-pv.avg:null,q=pv&&pv.avg?d/pv.avg*100:null;pv=m;return"<tr><td>"+m.label+"</td><td>"+m.n+'</td><td><span class="dp t-'+toneOf(m.avg/TARGET*100)+'">'+f(m.avg,1)+"</span></td>"+dc(d,1)+dc(q,1,"%")+"<td>"+f(m.hit,0)+"%</td><td>"+f(m.best)+"</td><td>"+f(m.worst)+"</td><td>"+f(m.mp,1)+"</td><td>"+f(m.lpd)+"</td><td>"+f(m.ful,1)+"%</td><td>"+f(m.d,1)+"</td><td>"+(m.nt?f(m.nt,1):"–")+"</td></tr>"}).join(""):'<tr><td colspan="13" class="mut" style="text-align:center;padding:26px">No complete calendar month in the data yet.</td></tr>';
 $("drows").innerHTML=v.slice(-14).map(function(r){var i=ALL.indexOf(r),q=ALL[i-1],z=A.s?(r.ipp-A.mu)/A.s:0,sig=z<-2?'<span class="dp t-bad">Low outlier</span>':z>2?'<span class="dp t-ok">High outlier</span>':'<span class="mut">–</span>';
 return"<tr><td>"+r.date+'</td><td><span class="dp t-'+toneOf(r.ipp/TARGET*100)+'">'+f(r.ipp)+"</span></td>"+dc(q?r.ipp-q.ipp:null,0)+dc(q&&q.ipp?(r.ipp-q.ipp)/q.ipp*100:null,1,"%")+dc(r.ipp-TARGET,0)+"<td>"+f(r.mp)+"</td>"+dc(q?r.mp-q.mp:null,0)+"<td>"+f(r.load)+"</td>"+dc(q?r.load-q.load:null,0)+"<td>"+f(r.fpct,1)+"%</td><td>"+sig+"</td></tr>"}).reverse().join("")}
+
+/* ---------- extra analytics ---------- */
+function kv(l,v,t){return'<div class="kv'+(t?" t-"+t:"")+'"><span>'+l+"</span><b>"+v+"</b></div>"}
+function flow(l,t,w,tn){return'<div class="flow t-'+tn+'"><div><span>'+l+"</span><b>"+t+'</b></div><div class="track"><i style="--w:'+Math.max(1,Math.min(100,w))+'%"></i></div></div>'}
+function extras(v,pv){
+var mp=sum(v,"mp"),rq=v.reduce(function(a,r){return a+(r.req||REQ)},0),pj=sum(v,"proj"),pl=sum(v,"planD")+sum(v,"planN"),
+g=v.filter(function(r){return r.planD+r.planN>0}),pr=sum(g,"presD")+sum(g,"presN");
+$("pulse").innerHTML=[["Target attainment",avg(v.map(function(r){return r.ipp}))/TARGET*100],["Plan fulfilment",pj?sum(v,"load")/pj*100:null],["Manpower coverage",rq?mp/rq*100:null],["Attendance",pl?pr/pl*100:null]].map(function(d){
+var x=d[1],p=x==null?0:Math.min(100,x);return'<div class="dial t-'+(x==null?"n":toneOf(x))+'"><svg viewBox="0 0 120 70" role="img" aria-label="'+d[0]+'"><path class="bg" d="M10 62a50 50 0 0 1 100 0"/>'+(p?'<path class="fg" pathLength="100" style="--p:'+p.toFixed(1)+'" d="M10 62a50 50 0 0 1 100 0"/>':"")+'<text x="60" y="60">'+(x==null?"–":f(x,0)+"%")+"</text></svg>"+d[0]+"</div>"}).join("");
+[["D","attD"],["N","attN"]].forEach(function(a){var k=a[0],g=v.filter(function(r){return r["plan"+k]>0&&r["pres"+k]>0});
+if(!g.length){$(a[1]).innerHTML='<p class="note">No planned and present figures for this shift in range.</p>';return}
+var pl=sum(g,"plan"+k),pr=sum(g,"pres"+k),pk=sum(g,"pick"+k),n=g.length,at=pr/pl*100,h=g.filter(function(r){return r["tl"+k]>0});
+$(a[1]).innerHTML=flow("Planned per day",f(pl/n,1),100,"ind")+flow("Present per day",f(pr/n,1),pr/pl*100,"info")+(pk?flow("Picking per day",f(pk/n,1),pk/pl*100,"ok"):"")+kv("Attendance against plan",f(at,1)+"%",at>=95?"ok":at>=85?"warn":"bad")+(pk?kv("Present staff who were picking",f(pk/pr*100,1)+"%"):"")+(h.length&&pk?kv("Pickers per team lead",f(sum(h,"pick"+k)/sum(h,"tl"+k),1)):"")+kv("Days counted",n)});
+var B=$("bridge");
+if(!pv.length||!sum(v,"mp")||!sum(pv,"mp"))B.innerHTML='<p class="note">No earlier period to compare. Choose 7D, 30D or a single month.</p>';
+else{var m1=sum(v,"mp")/v.length,m0=sum(pv,"mp")/pv.length,u1=sum(v,"load")/v.length,u0=sum(pv,"load")/pv.length,h1=u1/m1,h0=u0/m0,eh=(m1-m0)*h0,ep=(h1-h0)*m1;
+var mx=Math.max(u0,u1,Math.abs(eh),Math.abs(ep))||1,br=function(l,t,val,tn){return flow(l,t,Math.abs(val)/mx*100,tn)};
+B.innerHTML=br("Previous "+pv.length+" days, units per day",f(u0),u0,"n")+br("Effect of headcount ("+f(m0,1)+" → "+f(m1,1)+" people)",sg(eh),eh,eh>=0?"ok":"bad")+br("Effect of output per head ("+f(h0)+" → "+f(h1)+" units)",sg(ep),ep,ep>=0?"ok":"bad")+br("Selected "+v.length+" days, units per day",f(u1),u1,"ind")}
+var by={},a=v[0],z=v[v.length-1],d=new Date(a.year,a.mi,a.day),end=new Date(z.year,z.mi,z.day),h="",w="";
+v.forEach(function(r){by[new Date(r.year,r.mi,r.day).toDateString()]=r});d.setDate(d.getDate()-d.getDay());
+while(d<=end){var r=by[d.toDateString()],t="none",tip=d.getDate()+" "+ML[d.getMonth()]+" "+d.getFullYear();
+if(r){var q=r.ipp/TARGET*100;t="t-"+(q>=100?"ok":q>=90?"info":q>=75?"warn":"bad");tip+=": "+f(r.ipp,1)+" IPP"}
+w+='<i class="cd '+t+'" style="--i:'+Math.min(1200,(w.length?0:0)+d.getDay()*30+h.length/20)+'ms" title="'+tip+'"></i>';if(d.getDay()===6){h+='<div class="cw">'+w+"</div>";w=""}d.setDate(d.getDate()+1)}
+$("cal").innerHTML=h+(w?'<div class="cw">'+w+"</div>":"");
+var md=v.map(function(r){return r.load}).sort(function(x,y){return x-y})[Math.floor(v.length/2)];
+$("wrows").innerHTML=v.slice().sort(function(x,y){return x.ipp-y.ipp}).slice(0,5).map(function(r){var c=[];
+if(r.mp<(r.req||REQ))c.push("short staffed");if(r.load<md*.85)c.push("low volume");if(r.load>md*1.15)c.push("volume peak");
+return"<tr><td>"+r.date+"</td><td>"+f(r.ipp,1)+"</td><td>"+f(r.mp)+"</td><td>"+f(r.req||REQ)+"</td><td>"+f(r.load)+"</td><td>"+(r.proj?f(r.proj):"–")+'</td><td style="text-align:left">'+(c.join(", ")||"downtime, inbound timing, task mix")+"</td></tr>"}).join("")}
 
 /* ---------- controls ---------- */
 function syncSeg(){var seg=$("seg"),on=null;seg.querySelectorAll("button").forEach(function(b){var a=+b.dataset.r===RANGE;b.setAttribute("aria-pressed",a);if(a)on=b});seg.classList.toggle("none",!on);if(on){seg.style.setProperty("--x",on.offsetLeft+"px");seg.style.setProperty("--w",on.offsetWidth+"px")}}
@@ -398,11 +473,12 @@ $("ys").onchange=function(){F.y=+this.value;pick()};$("ms").onchange=function(){
 var banner=$("statusBanner"),sk=$("skeletonBlock"),app=$("app");
 function showError(msg){$("dot").className="live-dot err";$("mLive").textContent="Sheet unreachable";banner.classList.add("show");banner.innerHTML='<div class="card alert"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l9.5 16.5h-19L12 3.5z"/><path d="M12 10v4.5M12 17.4v.01"/></svg></span><div><h4>Couldn’t load live data</h4><p id="errMsg"></p><button class="pill-btn" id="retryBtn" type="button">Try again</button></div></div>';
 $("errMsg").textContent=msg+" Check your connection and that the Google Sheet is shared as “Anyone with the link — Viewer”.";$("retryBtn").onclick=function(){loadData()}}
-function loadData(){$("rfBtn").classList.add("spin");return load().then(function(raw){var o=prep(raw);if(!o.length)throw new Error("No days with volume yet.");ALL=o;var l=raw[raw.length-1];TARGET=l.tH||180;REQ=l.req||52;CUR=1;
-banner.classList.remove("show");banner.innerHTML="";sk.style.display="none";app.style.display="block";$("dot").className="live-dot";$("mLive").innerHTML="Live · updated <b>"+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})+"</b>";
-var sig=JSON.stringify(o.map(function(r){return[r.date,r.ipp,r.load,r.mp]}));if(sig!==SIG){SIG=sig;fill();syncSeg();render()}}).catch(function(err){if(!CUR){sk.style.display="none";app.style.display="none"}showError(err.message||"Network error.")}).then(function(){$("rfBtn").classList.remove("spin")})}
+function apply(raw,label){var o=prep(raw);if(!o.length)throw new Error("No days with volume yet.");ALL=o;var l=raw[raw.length-1];TARGET=l.tH||180;REQ=l.req||52;CUR=1;
+banner.classList.remove("show");banner.innerHTML="";sk.style.display="none";app.style.display="block";$("dot").className="live-dot";$("mLive").innerHTML=label+" <b>"+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})+"</b>";
+var sig=JSON.stringify(o);if(sig!==SIG){SIG=sig;fill();syncSeg();render()}}
+function loadData(){$("rfBtn").classList.add("spin");return load().then(function(raw){apply(raw,"Live · updated")}).catch(function(err){if(!CUR){sk.style.display="none";app.style.display="none"}showError(err.message||"Network error.")}).then(function(){$("rfBtn").classList.remove("spin")})}
 $("rfBtn").onclick=function(){SIG="";loadData()};$("pdfBtn").onclick=function(){window.print()};
-$("csvBtn").onclick=function(){if(!CUR)return;var t=K.join(",")+"\n"+view().map(function(r){return K.map(function(k){return r[k]}).join(",")}).join("\n"),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download="fc-productivity.csv";a.click()};
+$("csvBtn").onclick=function(){if(!CUR)return;var t=K.join(",")+"\n"+view().map(function(r){return K.map(function(k){return r[k]}).join(",")}).join("\n"),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download="farukhnagar-productivity.csv";a.click()};
 $("issueDate").textContent=new Date().toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"});
 
 /* ---------- chrome behaviour ---------- */
