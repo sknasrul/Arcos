@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#F2F2F7">
 <meta http-equiv="Cache-Control" content="no-store">
-<title>FC Productivity Report | Prepared by : Nazrul - Uluberia Site</title>
+<title>Uluberia FC Productivity</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -152,19 +152,42 @@ footer{margin-top:10px;padding-top:18px;border-top:1px solid var(--hair);display
 .section-head h2{font-size:23px}.controls{border-radius:26px}.controls .sp{display:none}.chart-card{padding:18px 14px 12px}.summary{padding:18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important}.aurora i{animation:none}}
 @page{size:A4 landscape;margin:10mm}
-@media print{body{background:#fff;font-size:11px}.aurora,.navbar,.controls,#statusBanner,.wrap>.controls,#skeletonBlock,.lg{display:none!important}.wrap{padding:0;max-width:none}
+@media print{body{background:#fff;font-size:11px}.aurora,.navbar,.controls,#statusBanner,#skeletonBlock,.lg{display:none!important}.wrap{padding:0;max-width:none}
 .large-title{opacity:1!important;transform:none!important;margin-bottom:12px}.reveal{opacity:1!important;animation:none!important}.card{background:#fff!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none!important;border:1px solid #DADADF!important;break-inside:avoid}
 .ring-fg,.bar i,.hbar{transition:none!important}.ring-fg{stroke-dashoffset:var(--off)!important}.bar i{width:var(--w)!important}.hbar{height:var(--h)!important}.ln{stroke-dasharray:none!important}
 h1{font-size:30px}.bento{gap:8px;margin-bottom:18px}.tile{min-height:0;padding:10px 12px}.tile-val{font-size:22px;margin-top:6px}.ring{width:140px}.ring-value{font-size:36px}.ring-card{padding:10px}
 .section{margin-bottom:20px}.section-head h2{font-size:18px}.two,.ins{grid-template-columns:1fr 1fr;gap:8px}.find{padding:12px 14px}.find h3{font-size:14px}.find p{font-size:11px}
 .tw{max-height:none;overflow:visible}table{min-width:0;font-size:9.5px}th,td{padding:5px 6px}th{position:static}.tt{display:none}.brk{break-before:page}}
+/* compact headline boxes */
+.bento{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.summary{margin-bottom:14px}
+.ring-card{padding:14px;border-radius:22px}.ring{width:min(100%,156px)}.ring-value{font-size:36px}.ring-label{display:none}.ring-cap{margin-top:8px;font-size:11.5px}
+.tile{min-height:0;padding:12px 13px;border-radius:22px}.tile .ico{width:28px;height:28px;border-radius:9px}.tile .ico svg{width:15px;height:15px}.chip{font-size:11.5px;padding:2px 8px}
+.tile-val{font-size:clamp(22px,2.6vw,27px);margin-top:10px}.tile-label{font-size:12px;margin:4px 0 7px}.tile-sub{font-size:11px;margin-top:6px}
+@media(max-width:980px){.bento{grid-template-columns:repeat(4,minmax(0,1fr))}.ring-card{grid-column:1/-1;grid-row:auto;flex-direction:row;gap:22px}.ring{width:128px}.ring-value{font-size:30px}.ring-label{display:none}.ring-cap{margin:0;max-width:150px;font-size:13px}}
+@media(max-width:720px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tile{min-height:0;padding:11px 12px}.tile-val{font-size:23px}.ring{width:112px}}
+/* animated visuals */
+.pulse{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.dial{text-align:center;font-size:12px;font-weight:600;color:var(--ink2)}.dial svg{display:block;width:100%;max-width:150px;margin:0 auto 4px;overflow:visible}
+.dial path{fill:none;stroke-width:11;stroke-linecap:round}.dial .bg{stroke:var(--fill)}.dial .fg{stroke:var(--c);stroke-dasharray:var(--p) 100}.in .dial .fg{animation:sweep 1.5s var(--out) .15s backwards}@keyframes sweep{from{stroke-dasharray:0 100}}
+.dial text{font:500 22px var(--gs);fill:var(--ct);text-anchor:middle}
+.flow{margin:12px 0}.flow div{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-bottom:5px}.flow b{color:var(--ink)}
+.track{height:12px;border-radius:99px;background:var(--fill);overflow:hidden}.track i{display:block;height:100%;width:var(--w);border-radius:inherit;background:linear-gradient(90deg,var(--c),var(--c),rgba(255,255,255,.55),var(--c));background-size:220% 100%}
+.in .track i{animation:grow 1.3s var(--out) backwards,sheen 3.2s linear 1.3s infinite}@keyframes grow{from{width:0}}@keyframes sheen{from{background-position:100% 0}to{background-position:-120% 0}}
+.in .cd{animation:pop .5s var(--bounce) backwards;animation-delay:var(--i,0ms)}@keyframes pop{from{opacity:0;transform:scale(.2)}}
+.in .pl rect[rx="3"]{transform-box:fill-box;transform-origin:bottom;animation:up 1s var(--out) backwards}@keyframes up{from{transform:scaleY(0)}}
+.in .ring-center{animation:pop .9s var(--bounce) backwards}
+@media(max-width:720px){.pulse{grid-template-columns:repeat(2,minmax(0,1fr))}.cd{animation-delay:0ms!important}}
+@media(max-width:720px){.nav-title{display:none}}
+@media(max-width:360px){.controls .seg button{padding:8px 11px}.wrap{overflow-x:clip}.two,.ins,.pulse{grid-template-columns:minmax(0,1fr) }.pulse{grid-template-columns:repeat(2,minmax(0,1fr))}.two>*{min-width:0}}
+@media print{.track i,.dial .fg,.cd,.pl rect,.ring-center{animation:none!important}}
 </style>
 </head>
 <body>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <header class="navbar"><div class="navbar-inner">
   <a class="glass-btn back" id="backBtn" href="/vhome.html" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></a>
-  <div class="nav-title" aria-hidden="true">FC Productivity</div>
+  <div class="nav-title" aria-hidden="true">Uluberia FC Productivity</div>
   <div class="nav-r">
     <button class="glass-btn" id="rfBtn" type="button" aria-label="Refresh data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
     <button class="glass-btn" id="csvBtn" type="button" aria-label="Export CSV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 14h6M9 17.5h4"/></svg></button>
@@ -175,11 +198,10 @@ h1{font-size:30px}.bento{gap:8px;margin-bottom:18px}.tile{min-height:0;padding:1
 <main class="wrap">
   <section class="large-title" id="largeTitle">
     <div class="eyebrow"><span class="fc">FC</span>Fulfillment Center Operations</div>
-    <h1>FC Productivity Report</h1>
+    <h1>Uluberia FC Productivity</h1>
     <div class="meta"><span class="live-dot" id="dot"></span><span id="mLive">Connecting…</span><span class="sep"></span><span>Period <b id="mPeriod">—</b></span><span class="sep"></span><span>Target <b id="mTarget">—</b> IPP</span></div>
   </section>
 
-  <div class="card controls"><span class="count">Sheet not loading? Upload its CSV export:</span><input type="file" id="file" accept=".csv,text/csv" aria-label="Upload CSV"></div>
   <div id="statusBanner"></div>
   <div id="skeletonBlock" class="skeleton" aria-hidden="true"><div class="sk a"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
 
@@ -191,8 +213,9 @@ h1{font-size:30px}.bento{gap:8px;margin-bottom:18px}.tile{min-height:0;padding:1
       <div class="sp"></div><span class="count" id="count"></span>
     </div>
 
-    <article class="card summary reveal" id="summary"></article>
     <div class="bento" id="bento"></div>
+    <article class="card summary reveal" id="summary"></article>
+    <section class="section"><div class="card chart-card reveal"><span class="chart-title">Live pulse</span><div class="pulse" id="pulse"></div></div></section>
 
     <section class="section">
       <div class="section-head reveal"><h2>Productivity trend</h2><p>Daily items per picker-hour. The shaded band is the normal range (±2σ); days outside it are special-cause days worth investigating.</p></div>
@@ -410,20 +433,26 @@ return"<tr><td>"+r.date+'</td><td><span class="dp t-'+toneOf(r.ipp/TARGET*100)+'
 
 /* ---------- extra analytics ---------- */
 function kv(l,v,t){return'<div class="kv'+(t?" t-"+t:"")+'"><span>'+l+"</span><b>"+v+"</b></div>"}
+function flow(l,t,w,tn){return'<div class="flow t-'+tn+'"><div><span>'+l+"</span><b>"+t+'</b></div><div class="track"><i style="--w:'+Math.max(1,Math.min(100,w))+'%"></i></div></div>'}
 function extras(v,pv){
+var mp=sum(v,"mp"),rq=v.reduce(function(a,r){return a+(r.req||REQ)},0),pj=sum(v,"proj"),pl=sum(v,"planD")+sum(v,"planN"),
+g=v.filter(function(r){return r.planD+r.planN>0}),pr=sum(g,"presD")+sum(g,"presN");
+$("pulse").innerHTML=[["Target attainment",avg(v.map(function(r){return r.ipp}))/TARGET*100],["Plan fulfilment",pj?sum(v,"load")/pj*100:null],["Manpower coverage",rq?mp/rq*100:null],["Attendance",pl?pr/pl*100:null]].map(function(d){
+var x=d[1],p=x==null?0:Math.min(100,x);return'<div class="dial t-'+(x==null?"n":toneOf(x))+'"><svg viewBox="0 0 120 70" role="img" aria-label="'+d[0]+'"><path class="bg" d="M10 62a50 50 0 0 1 100 0"/>'+(p?'<path class="fg" pathLength="100" style="--p:'+p.toFixed(1)+'" d="M10 62a50 50 0 0 1 100 0"/>':"")+'<text x="60" y="60">'+(x==null?"–":f(x,0)+"%")+"</text></svg>"+d[0]+"</div>"}).join("");
 [["D","attD"],["N","attN"]].forEach(function(a){var k=a[0],g=v.filter(function(r){return r["plan"+k]>0&&r["pres"+k]>0});
 if(!g.length){$(a[1]).innerHTML='<p class="note">No planned and present figures for this shift in range.</p>';return}
 var pl=sum(g,"plan"+k),pr=sum(g,"pres"+k),pk=sum(g,"pick"+k),n=g.length,at=pr/pl*100,h=g.filter(function(r){return r["tl"+k]>0});
-$(a[1]).innerHTML=kv("Planned per day",f(pl/n,1))+kv("Present per day",f(pr/n,1))+kv("Attendance against plan",f(at,1)+"%",at>=95?"ok":at>=85?"warn":"bad")+(pk?kv("Pickers per day",f(pk/n,1))+kv("Present staff who were picking",f(pk/pr*100,1)+"%"):"")+(h.length&&pk?kv("Pickers per team lead",f(sum(h,"pick"+k)/sum(h,"tl"+k),1)):"")+kv("Days counted",n)});
+$(a[1]).innerHTML=flow("Planned per day",f(pl/n,1),100,"ind")+flow("Present per day",f(pr/n,1),pr/pl*100,"info")+(pk?flow("Picking per day",f(pk/n,1),pk/pl*100,"ok"):"")+kv("Attendance against plan",f(at,1)+"%",at>=95?"ok":at>=85?"warn":"bad")+(pk?kv("Present staff who were picking",f(pk/pr*100,1)+"%"):"")+(h.length&&pk?kv("Pickers per team lead",f(sum(h,"pick"+k)/sum(h,"tl"+k),1)):"")+kv("Days counted",n)});
 var B=$("bridge");
 if(!pv.length||!sum(v,"mp")||!sum(pv,"mp"))B.innerHTML='<p class="note">No earlier period to compare. Choose 7D, 30D or a single month.</p>';
 else{var m1=sum(v,"mp")/v.length,m0=sum(pv,"mp")/pv.length,u1=sum(v,"load")/v.length,u0=sum(pv,"load")/pv.length,h1=u1/m1,h0=u0/m0,eh=(m1-m0)*h0,ep=(h1-h0)*m1;
-B.innerHTML=kv("Previous "+pv.length+" days, units per day",f(u0))+kv("Effect of headcount ("+f(m0,1)+" → "+f(m1,1)+" people)",sg(eh),eh>=0?"ok":"bad")+kv("Effect of output per head ("+f(h0)+" → "+f(h1)+" units)",sg(ep),ep>=0?"ok":"bad")+kv("Selected "+v.length+" days, units per day",f(u1))}
+var mx=Math.max(u0,u1,Math.abs(eh),Math.abs(ep))||1,br=function(l,t,val,tn){return flow(l,t,Math.abs(val)/mx*100,tn)};
+B.innerHTML=br("Previous "+pv.length+" days, units per day",f(u0),u0,"n")+br("Effect of headcount ("+f(m0,1)+" → "+f(m1,1)+" people)",sg(eh),eh,eh>=0?"ok":"bad")+br("Effect of output per head ("+f(h0)+" → "+f(h1)+" units)",sg(ep),ep,ep>=0?"ok":"bad")+br("Selected "+v.length+" days, units per day",f(u1),u1,"ind")}
 var by={},a=v[0],z=v[v.length-1],d=new Date(a.year,a.mi,a.day),end=new Date(z.year,z.mi,z.day),h="",w="";
 v.forEach(function(r){by[new Date(r.year,r.mi,r.day).toDateString()]=r});d.setDate(d.getDate()-d.getDay());
 while(d<=end){var r=by[d.toDateString()],t="none",tip=d.getDate()+" "+ML[d.getMonth()]+" "+d.getFullYear();
 if(r){var q=r.ipp/TARGET*100;t="t-"+(q>=100?"ok":q>=90?"info":q>=75?"warn":"bad");tip+=": "+f(r.ipp,1)+" IPP"}
-w+='<i class="cd '+t+'" title="'+tip+'"></i>';if(d.getDay()===6){h+='<div class="cw">'+w+"</div>";w=""}d.setDate(d.getDate()+1)}
+w+='<i class="cd '+t+'" style="--i:'+Math.min(1200,(w.length?0:0)+d.getDay()*30+h.length/20)+'ms" title="'+tip+'"></i>';if(d.getDay()===6){h+='<div class="cw">'+w+"</div>";w=""}d.setDate(d.getDate()+1)}
 $("cal").innerHTML=h+(w?'<div class="cw">'+w+"</div>":"");
 var md=v.map(function(r){return r.load}).sort(function(x,y){return x-y})[Math.floor(v.length/2)];
 $("wrows").innerHTML=v.slice().sort(function(x,y){return x.ipp-y.ipp}).slice(0,5).map(function(r){var c=[];
@@ -444,14 +473,12 @@ $("ys").onchange=function(){F.y=+this.value;pick()};$("ms").onchange=function(){
 var banner=$("statusBanner"),sk=$("skeletonBlock"),app=$("app");
 function showError(msg){$("dot").className="live-dot err";$("mLive").textContent="Sheet unreachable";banner.classList.add("show");banner.innerHTML='<div class="card alert"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l9.5 16.5h-19L12 3.5z"/><path d="M12 10v4.5M12 17.4v.01"/></svg></span><div><h4>Couldn’t load live data</h4><p id="errMsg"></p><button class="pill-btn" id="retryBtn" type="button">Try again</button></div></div>';
 $("errMsg").textContent=msg+" Check your connection and that the Google Sheet is shared as “Anyone with the link — Viewer”.";$("retryBtn").onclick=function(){loadData()}}
-var MANUAL=false;
 function apply(raw,label){var o=prep(raw);if(!o.length)throw new Error("No days with volume yet.");ALL=o;var l=raw[raw.length-1];TARGET=l.tH||180;REQ=l.req||52;CUR=1;
 banner.classList.remove("show");banner.innerHTML="";sk.style.display="none";app.style.display="block";$("dot").className="live-dot";$("mLive").innerHTML=label+" <b>"+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})+"</b>";
 var sig=JSON.stringify(o);if(sig!==SIG){SIG=sig;fill();syncSeg();render()}}
-function loadData(){if(MANUAL)return;$("rfBtn").classList.add("spin");return load().then(function(raw){if(!MANUAL)apply(raw,"Live · updated")}).catch(function(err){if(MANUAL)return;if(!CUR){sk.style.display="none";app.style.display="none"}showError(err.message||"Network error.")}).then(function(){$("rfBtn").classList.remove("spin")})}
-$("file").onchange=function(){var x=this.files[0];if(!x)return;var rd=new FileReader();rd.onload=function(){try{var d=toRows(csvParse(String(rd.result)));if(!d.length)throw new Error("No dated rows found in that file.");apply(d,"From CSV file · loaded");MANUAL=true}catch(e){alert(e.message)}};rd.readAsText(x);this.value=""};
-$("rfBtn").onclick=function(){MANUAL=false;SIG="";loadData()};$("pdfBtn").onclick=function(){window.print()};
-$("csvBtn").onclick=function(){if(!CUR)return;var t=K.join(",")+"\n"+view().map(function(r){return K.map(function(k){return r[k]}).join(",")}).join("\n"),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download="fc-productivity.csv";a.click()};
+function loadData(){$("rfBtn").classList.add("spin");return load().then(function(raw){apply(raw,"Live · updated")}).catch(function(err){if(!CUR){sk.style.display="none";app.style.display="none"}showError(err.message||"Network error.")}).then(function(){$("rfBtn").classList.remove("spin")})}
+$("rfBtn").onclick=function(){SIG="";loadData()};$("pdfBtn").onclick=function(){window.print()};
+$("csvBtn").onclick=function(){if(!CUR)return;var t=K.join(",")+"\n"+view().map(function(r){return K.map(function(k){return r[k]}).join(",")}).join("\n"),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download="uluberia-fc-productivity.csv";a.click()};
 $("issueDate").textContent=new Date().toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"});
 
 /* ---------- chrome behaviour ---------- */
