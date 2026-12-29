@@ -280,7 +280,7 @@ h1{font-size:30px}.bento{gap:8px;margin-bottom:18px}.tile{min-height:0;padding:1
 <script>
 (function(){"use strict";
 var SID="1fIV4lYk-1cijkGsFl8xgKJF4oXWp3HETSzHJMRwR5Zo",GID="815224334",TMO=15000,REFRESH=300000;
-var K="date planD planN presD presN pickD pickN tlD tlN mp proj req actD actN load delta fpct calc ippD ippN ipp tH ippSD ippSN tS".split(" ");
+var K="date planD planN presD presN tlD tlN mp proj req actD actN load delta fpct calc ippD ippN ipp tH ippSD ippSN tS".split(" ");
 var MN="jan feb mar apr may jun jul aug sep oct nov dec".split(" "),ML="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" "),WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 var ALL=[],MR={},F={y:0,m:-1},RANGE=30,TARGET=180,REQ=52,RAWN=0,CUR=null,SIG="",CH={};
 var $=function(i){return document.getElementById(i)},RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -299,7 +299,7 @@ function toneOf(p){return p>=100?"ok":p>=90?"info":p>=75?"warn":"bad"}
 
 /* ---------- data ---------- */
 function csvParse(t){var R=[],r=[],c="",q=false,i,ch;for(i=0;i<t.length;i++){ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}else if(ch=='"')q=true;else if(ch==","){r.push(c);c=""}else if(ch=="\n"){r.push(c);R.push(r);r=[];c=""}else if(ch!="\r")c+=ch}if(c.length||r.length){r.push(c);R.push(r)}return R}
-function toRows(c){var o=[];c.forEach(function(r){var d=(r[0]||"").trim();if(!/^\d{1,2}-[A-Za-z]{3,}$/.test(d))return;var x={date:d};for(var i=1;i<K.length;i++)x[K[i]]=nf(r[i]);o.push(x)});return o}
+function toRows(c){var o=[],bad=0;c.forEach(function(r){var d=(r[0]||"").trim();if(!/^\d{1,2}-[A-Za-z]{3,}$/.test(d))return;var x={date:d};for(var i=1;i<K.length;i++)x[K[i]]=nf(r[i]);if(!x.mp)x.mp=x.presD+x.presN;if(!x.load)x.load=x.actD+x.actN;else if(Math.abs(x.load-x.actD-x.actN)>1)bad++;x.hrs=x.tS&&x.tH?x.tS/x.tH:8;x.ippD=x.presD?x.actD/(x.presD*x.hrs):0;x.ippN=x.presN?x.actN/(x.presN*x.hrs):0;x.ipp=x.mp?x.load/(x.mp*x.hrs):0;x.fpct=x.proj?x.load/x.proj*100:0;o.push(x)});if(bad)throw new Error("Sheet columns do not match the expected layout.");return o}
 function ft(url){var ac=new AbortController(),t=setTimeout(function(){ac.abort()},TMO);return fetch(url,{cache:"no-store",signal:ac.signal}).then(function(r){clearTimeout(t);if(!r.ok)throw new Error("Sheet responded with status "+r.status+".");return r.text()}).then(function(x){if(/<html/i.test(x.slice(0,200)))throw new Error("Got a sign-in page instead of data.");var d=toRows(csvParse(x));if(!d.length)throw new Error("No dated rows found in the sheet.");return d})}
 function load(){var b=Date.now(),s="https://docs.google.com/spreadsheets/d/"+SID;return ft(s+"/gviz/tq?tqx=out:csv&gid="+GID+"&_="+b).catch(function(){return ft(s+"/export?format=csv&gid="+GID+"&_="+b)})}
 function prep(raw){var pm=-1,y=0,now=new Date();RAWN=raw.length;
@@ -307,7 +307,8 @@ raw.forEach(function(r){var p=r.date.split("-");r.day=+p[0];r.mi=MN.indexOf(p[1]
 var ops=raw.filter(function(r){return r.load>0}),L=ops[ops.length-1]||raw[raw.length-1],YL=now.getFullYear()-(L.mi>now.getMonth()?1:0);MR={};
 raw.forEach(function(r){r.year=YL-(L.yr-r.yr);r.wd=new Date(r.year,r.mi,r.day).getDay();var m=MR[r.mk]=MR[r.mk]||{mn:99,mx:0,year:r.year,mi:r.mi};m.mn=Math.min(m.mn,r.day);m.mx=Math.max(m.mx,r.day)});
 ops.forEach(function(r,i){r.ma=avg(ops.slice(Math.max(0,i-6),i+1).map(function(q){return q.ipp}))});return ops}
-function st(r){var d=r.filter(function(x){return x.ippD>0}),n=r.filter(function(x){return x.ippN>0});return{ipp:avg(r.map(function(x){return x.ipp})),load:sum(r,"load"),proj:sum(r,"proj"),mp:avg(r.map(function(x){return x.mp})),req:avg(r.map(function(x){return x.req||REQ})),day:avg(d.map(function(x){return x.ippD})),night:avg(n.map(function(x){return x.ippN})),nd:d.length,nn:n.length}}
+function wt(r,u,p){var h=r.reduce(function(a,x){return a+x[p]*x.hrs},0);return h?r.reduce(function(a,x){return a+x[u]},0)/h:0}
+function st(r){var d=r.filter(function(x){return x.ippD>0}),n=r.filter(function(x){return x.ippN>0});return{ipp:wt(r,"load","mp"),load:sum(r,"load"),proj:sum(r,"proj"),mp:avg(r.map(function(x){return x.mp})),req:avg(r.map(function(x){return x.req||REQ})),day:wt(d,"actD","presD"),night:wt(n,"actN","presN"),nd:d.length,nn:n.length}}
 function base(){return ALL.filter(function(r){return(!F.y||r.year===F.y)&&(F.m<0||r.mi===F.m)})}
 function view(){var b=base();return RANGE?b.slice(-RANGE):b}
 
@@ -338,13 +339,13 @@ if(un.length>1&&fu.length>1)tx+="IPP averaged "+f(avg(fu.map(IP)),1)+" on fully 
 tx+=rm<-.3?"More people on the floor goes with lower IPP (r "+f(rm,2)+"): added headcount is not turning into output.":rm>.3?"IPP rises with headcount (r "+f(rm,2)+"): short days directly cost productivity.":"Headcount shows little link with IPP (r "+f(rm,2)+").";
 add(cov>=100?(rm<-.3?"warn":"ok"):cov>=85?"warn":"bad","Staffing coverage "+f(cov,0)+"%",tx,rm<-.3?"Review work allocation and zoning before adding more people.":cov<100?"Plan cover for the shortfall days: cross-training or flexible shifts.":"Keep headcount aligned to volume.");
 /* 5 volume */
-var md=v.map(function(r){return r.load}).sort(function(a,b){return a-b})[Math.floor(n/2)],hv=v.filter(function(r){return r.load>=md}),lv=v.filter(function(r){return r.load<md}),rl=cor(v.map(function(r){return r.load}),ip);
+var md=v.map(function(r){return r.proj}).sort(function(a,b){return a-b})[Math.floor(n/2)],hv=v.filter(function(r){return r.proj>=md}),lv=v.filter(function(r){return r.proj<md}),rl=cor(v.map(function(r){return r.proj}),ip);
 if(hv.length>1&&lv.length>1)add(rl>.3?"warn":rl<-.3?"bad":"ok","Volume effect on IPP",
  "High-volume days average "+f(avg(hv.map(IP)),1)+" IPP versus "+f(avg(lv.map(IP)),1)+" on quieter days (r "+f(rl,2)+"). "+(rl>.3?"Pickers are under-loaded when volume is low.":rl<-.3?"The floor slows as volume rises, which points to congestion or capacity limits.":"Productivity is largely independent of volume."),
  rl>.3?"Flex headcount down on low-volume days instead of holding a fixed roster.":rl<-.3?"Look at pick-path congestion and replenishment at peak.":"No volume-driven action needed.");
 /* 6 fulfilment */
 if(c.proj>0)add(ful>=100?"ok":ful>=90?"warn":"bad","Plan fulfilment "+f(ful,1)+"%",
- f(c.load)+" units processed against "+f(c.proj)+" projected"+(ful<100?", a shortfall of "+f(c.proj-c.load)+" units":"")+". "+v.filter(function(r){return r.load<r.proj}).length+" of "+n+" days finished below plan."+(ful<100&&ful>0?" At current headcount, IPP would need to average about "+f(mu*100/ful,1)+" to meet plan.":""),
+ f(c.load)+" units processed against "+f(c.proj)+" projected"+(ful<100?", a shortfall of "+f(c.proj-c.load)+" units":"")+". "+v.filter(function(r){return r.load<r.proj}).length+" of "+n+" days finished below plan."+(ful<100&&ful>0?" At current headcount, IPP would need to average about "+f(mu*100/ful,1)+" to meet plan, or about "+f(c.proj/n/(mu*8),0)+" people per day at the current IPP.":""),
  ful<100?"Agree a recovery plan for carried-over volume with planning.":"Plan is being met; check whether projection is too conservative.");
 /* 7 shift */
 if(c.nd&&c.nn){var gap=c.night-c.day,hd=v.filter(function(r){return r.ippD>0}),hn=v.filter(function(r){return r.ippN>0});
@@ -437,12 +438,12 @@ function flow(l,t,w,tn){return'<div class="flow t-'+tn+'"><div><span>'+l+"</span
 function extras(v,pv){
 var mp=sum(v,"mp"),rq=v.reduce(function(a,r){return a+(r.req||REQ)},0),pj=sum(v,"proj"),pl=sum(v,"planD")+sum(v,"planN"),
 g=v.filter(function(r){return r.planD+r.planN>0}),pr=sum(g,"presD")+sum(g,"presN");
-$("pulse").innerHTML=[["Target attainment",avg(v.map(function(r){return r.ipp}))/TARGET*100],["Plan fulfilment",pj?sum(v,"load")/pj*100:null],["Manpower coverage",rq?mp/rq*100:null],["Attendance",pl?pr/pl*100:null]].map(function(d){
+$("pulse").innerHTML=[["Target attainment",st(v).ipp/TARGET*100],["Plan fulfilment",pj?sum(v,"load")/pj*100:null],["Manpower coverage",rq?mp/rq*100:null],["Attendance",pl?pr/pl*100:null]].map(function(d){
 var x=d[1],p=x==null?0:Math.min(100,x);return'<div class="dial t-'+(x==null?"n":toneOf(x))+'"><svg viewBox="0 0 120 70" role="img" aria-label="'+d[0]+'"><path class="bg" d="M10 62a50 50 0 0 1 100 0"/>'+(p?'<path class="fg" pathLength="100" style="--p:'+p.toFixed(1)+'" d="M10 62a50 50 0 0 1 100 0"/>':"")+'<text x="60" y="60">'+(x==null?"–":f(x,0)+"%")+"</text></svg>"+d[0]+"</div>"}).join("");
 [["D","attD"],["N","attN"]].forEach(function(a){var k=a[0],g=v.filter(function(r){return r["plan"+k]>0&&r["pres"+k]>0});
 if(!g.length){$(a[1]).innerHTML='<p class="note">No planned and present figures for this shift in range.</p>';return}
 var pl=sum(g,"plan"+k),pr=sum(g,"pres"+k),pk=sum(g,"pick"+k),n=g.length,at=pr/pl*100,h=g.filter(function(r){return r["tl"+k]>0});
-$(a[1]).innerHTML=flow("Planned per day",f(pl/n,1),100,"ind")+flow("Present per day",f(pr/n,1),pr/pl*100,"info")+(pk?flow("Picking per day",f(pk/n,1),pk/pl*100,"ok"):"")+kv("Attendance against plan",f(at,1)+"%",at>=95?"ok":at>=85?"warn":"bad")+(pk?kv("Present staff who were picking",f(pk/pr*100,1)+"%"):"")+(h.length&&pk?kv("Pickers per team lead",f(sum(h,"pick"+k)/sum(h,"tl"+k),1)):"")+kv("Days counted",n)});
+$(a[1]).innerHTML=flow("Planned per day",f(pl/n,1),100,"ind")+flow("Present per day",f(pr/n,1),pr/pl*100,"info")+(pk?flow("Picking per day",f(pk/n,1),pk/pl*100,"ok"):"")+kv("Attendance against plan",f(at,1)+"%",at>=95?"ok":at>=85?"warn":"bad")+(pk?kv("Present staff who were picking",f(pk/pr*100,1)+"%"):"")+(h.length?kv("Staff per team lead",f(sum(h,"pres"+k)/sum(h,"tl"+k),1)):"")+kv("Days counted",n)});
 var B=$("bridge");
 if(!pv.length||!sum(v,"mp")||!sum(pv,"mp"))B.innerHTML='<p class="note">No earlier period to compare. Choose 7D, 30D or a single month.</p>';
 else{var m1=sum(v,"mp")/v.length,m0=sum(pv,"mp")/pv.length,u1=sum(v,"load")/v.length,u0=sum(pv,"load")/pv.length,h1=u1/m1,h0=u0/m0,eh=(m1-m0)*h0,ep=(h1-h0)*m1;
@@ -454,9 +455,9 @@ while(d<=end){var r=by[d.toDateString()],t="none",tip=d.getDate()+" "+ML[d.getMo
 if(r){var q=r.ipp/TARGET*100;t="t-"+(q>=100?"ok":q>=90?"info":q>=75?"warn":"bad");tip+=": "+f(r.ipp,1)+" IPP"}
 w+='<i class="cd '+t+'" style="--i:'+Math.min(1200,(w.length?0:0)+d.getDay()*30+h.length/20)+'ms" title="'+tip+'"></i>';if(d.getDay()===6){h+='<div class="cw">'+w+"</div>";w=""}d.setDate(d.getDate()+1)}
 $("cal").innerHTML=h+(w?'<div class="cw">'+w+"</div>":"");
-var md=v.map(function(r){return r.load}).sort(function(x,y){return x-y})[Math.floor(v.length/2)];
+var md=v.map(function(r){return r.proj}).sort(function(x,y){return x-y})[Math.floor(v.length/2)];
 $("wrows").innerHTML=v.slice().sort(function(x,y){return x.ipp-y.ipp}).slice(0,5).map(function(r){var c=[];
-if(r.mp<(r.req||REQ))c.push("short staffed");if(r.load<md*.85)c.push("low volume");if(r.load>md*1.15)c.push("volume peak");
+if(r.mp<(r.req||REQ))c.push("short staffed");if(r.proj<md*.85)c.push("low volume");if(r.proj>md*1.15)c.push("volume peak");
 return"<tr><td>"+r.date+"</td><td>"+f(r.ipp,1)+"</td><td>"+f(r.mp)+"</td><td>"+f(r.req||REQ)+"</td><td>"+f(r.load)+"</td><td>"+(r.proj?f(r.proj):"–")+'</td><td style="text-align:left">'+(c.join(", ")||"downtime, inbound timing, task mix")+"</td></tr>"}).join("")}
 
 /* ---------- controls ---------- */
@@ -473,7 +474,7 @@ $("ys").onchange=function(){F.y=+this.value;pick()};$("ms").onchange=function(){
 var banner=$("statusBanner"),sk=$("skeletonBlock"),app=$("app");
 function showError(msg){$("dot").className="live-dot err";$("mLive").textContent="Sheet unreachable";banner.classList.add("show");banner.innerHTML='<div class="card alert"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l9.5 16.5h-19L12 3.5z"/><path d="M12 10v4.5M12 17.4v.01"/></svg></span><div><h4>Couldn’t load live data</h4><p id="errMsg"></p><button class="pill-btn" id="retryBtn" type="button">Try again</button></div></div>';
 $("errMsg").textContent=msg+" Check your connection and that the Google Sheet is shared as “Anyone with the link — Viewer”.";$("retryBtn").onclick=function(){loadData()}}
-function apply(raw,label){var o=prep(raw);if(!o.length)throw new Error("No days with volume yet.");ALL=o;var l=raw[raw.length-1];TARGET=l.tH||180;REQ=l.req||52;CUR=1;
+function apply(raw,label){var o=prep(raw);if(!o.length)throw new Error("No days with volume yet.");ALL=o;var l=raw[raw.length-1];raw.forEach(function(r){if(r.tH)TARGET=r.tH;if(r.req)REQ=r.req});CUR=1;
 banner.classList.remove("show");banner.innerHTML="";sk.style.display="none";app.style.display="block";$("dot").className="live-dot";$("mLive").innerHTML=label+" <b>"+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})+"</b>";
 var sig=JSON.stringify(o);if(sig!==SIG){SIG=sig;fill();syncSeg();render()}}
 function loadData(){$("rfBtn").classList.add("spin");return load().then(function(raw){apply(raw,"Live · updated")}).catch(function(err){if(!CUR){sk.style.display="none";app.style.display="none"}showError(err.message||"Network error.")}).then(function(){$("rfBtn").classList.remove("spin")})}
